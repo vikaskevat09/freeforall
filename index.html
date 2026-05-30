@@ -1,155 +1,1632 @@
-
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
-    <title>MERAstore | Free Creative Tool Suite</title>
-    <meta name="description" content="Unlock professional-grade tools for Image processing, PDF management, Social Media optimization, and AI generation at MERAstore. Fast, secure, and vibrant.">
-    <meta name="theme-color" content="#4f46e5">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-      body {
-        font-family: 'Plus Jakarta Sans', sans-serif;
-        background-color: #ffffff;
-        color: #1e293b;
-        overflow-x: hidden;
-        -webkit-tap-highlight-color: transparent; /* Android touch refinement */
-      }
-      .gradient-mesh {
-        background-color: #ffffff;
-        background-image: 
-          radial-gradient(at 0% 0%, hsla(0,100%,50%,0.05) 0, transparent 50%), 
-          radial-gradient(at 50% 0%, hsla(45,100%,50%,0.05) 0, transparent 50%), 
-          radial-gradient(at 100% 0%, hsla(120,100%,50%,0.05) 0, transparent 50%),
-          radial-gradient(at 0% 100%, hsla(180,100%,50%,0.05) 0, transparent 50%),
-          radial-gradient(at 100% 100%, hsla(270,100%,50%,0.05) 0, transparent 50%);
-      }
-      .rainbow-text {
-        background: linear-gradient(to right, #ef4444, #f59e0b, #10b981, #3b82f6, #6366f1, #a855f7, #ec4899);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-      }
-      .rainbow-border {
-        position: relative;
-        background: white;
-        background-clip: padding-box;
-        border: 2px solid transparent;
-      }
-      .rainbow-border::before {
-        content: '';
-        position: absolute;
-        top: 0; right: 0; bottom: 0; left: 0;
-        z-index: -1;
-        margin: -2px;
-        border-radius: inherit;
-        background: linear-gradient(to right, #ef4444, #f59e0b, #10b981, #3b82f6, #6366f1, #a855f7, #ec4899);
-      }
-      
-      /* Refined Scrollbar for Windows & Android browsers */
-      .custom-scrollbar::-webkit-scrollbar {
-        width: 10px;
-      }
-      .custom-scrollbar::-webkit-scrollbar-track {
-        background: #f8fafc;
-      }
-      .custom-scrollbar::-webkit-scrollbar-thumb {
-        background: linear-gradient(to bottom, #4f46e5, #ec4899);
-        border: 2px solid #f8fafc;
-        border-radius: 20px;
-      }
-      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-        background: linear-gradient(to bottom, #4338ca, #db2777);
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaveClip — Instagram &amp; YouTube Video Downloader</title>
+  <meta name="description"
+    content="Download Instagram Reels and YouTube videos in HD/4K. Pick your quality or grab MP3 audio. No login, no watermark." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #0a0a14;
+      --surface: rgba(255, 255, 255, 0.045);
+      --surface-2: rgba(255, 255, 255, 0.07);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --ig-1: #515bd4;
+      --ig-2: #8a3ab9;
+      --ig-3: #e1306c;
+      --ig-5: #f77737;
+      --ig-6: #fcaf45;
+      --green: #2dd4a7;
+      --text: #f4f2ff;
+      --text-2: #b8b4cf;
+      --text-3: #7e7a99;
+      --radius: 22px;
+      --radius-sm: 15px;
+      --gradient: linear-gradient(115deg, var(--ig-1), var(--ig-2) 28%, var(--ig-3) 56%, var(--ig-5) 82%, var(--ig-6));
+      --accent: #e1306c;
+      --accent-soft: rgba(225, 48, 108, 0.14);
+      --glow: rgba(138, 58, 185, 0.3);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.theme-instagram {
+      --gradient: linear-gradient(115deg, var(--ig-1), var(--ig-2) 28%, var(--ig-3) 56%, var(--ig-5) 82%, var(--ig-6));
+      --accent: #e1306c;
+      --accent-soft: rgba(225, 48, 108, 0.14);
+      --glow: rgba(138, 58, 185, 0.32);
+    }
+
+    body.theme-youtube {
+      --gradient: linear-gradient(120deg, #ff1f1f, #ff0000 48%, #c40000);
+      --accent: #ff2424;
+      --accent-soft: rgba(255, 36, 36, 0.14);
+      --glow: rgba(255, 0, 0, 0.3);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(900px 600px at 50% -10%, rgba(138, 58, 185, 0.18), transparent 60%), var(--bg);
+    }
+
+    .bg-decor .aurora {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.5;
+      will-change: transform;
+      transition: background 0.6s ease;
+    }
+
+    .aurora-1 {
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, var(--accent), transparent 68%);
+      top: -16%;
+      right: -10%;
+      animation: drift 22s ease-in-out infinite;
+    }
+
+    .aurora-2 {
+      width: 460px;
+      height: 460px;
+      background: radial-gradient(circle, var(--ig-3), transparent 68%);
+      bottom: -14%;
+      left: -12%;
+      animation: drift 27s ease-in-out infinite reverse;
+    }
+
+    .aurora-3 {
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, var(--ig-5), transparent 70%);
+      top: 42%;
+      left: 52%;
+      animation: drift 19s ease-in-out infinite;
+      animation-delay: -6s;
+      opacity: 0.32;
+    }
+
+    body.theme-youtube .aurora-2 {
+      background: radial-gradient(circle, #ff5a5a, transparent 68%);
+    }
+
+    body.theme-youtube .aurora-3 {
+      background: radial-gradient(circle, #ff8a3d, transparent 70%);
+    }
+
+    .bg-decor::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(circle at 50% 30%, #000 0%, transparent 75%);
+      -webkit-mask-image: radial-gradient(circle at 50% 30%, #000 0%, transparent 75%);
+    }
+
+    @keyframes drift {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
       }
 
-      .tool-grid-animation {
-        animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-      @keyframes slideUp {
-        from { transform: translateY(30px); opacity: 0; }
-        to { transform: translateY(0); opacity: 1; }
-      }
-      .floating {
-        animation: floating 4s ease-in-out infinite;
-      }
-      @keyframes floating {
-        0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-15px); }
-      }
-      .animate-gradient-x {
-        background-size: 200% 200%;
-        animation: gradient-x 15s ease infinite;
-      }
-      @keyframes gradient-x {
-        0%, 100% { background-position: 0% 50%; }
-        50% { background-position: 100% 50%; }
-      }
-      
-      /* MERA RUNNER LOADER ANIMATIONS - Optimized with hardware acceleration */
-      @keyframes mera-runner-leg-a {
-        0%, 100% { transform: rotate(-45deg) translateZ(0); }
-        50% { transform: rotate(45deg) translateZ(0); }
-      }
-      @keyframes mera-runner-leg-b {
-        0%, 100% { transform: rotate(45deg) translateZ(0); }
-        50% { transform: rotate(-45deg) translateZ(0); }
-      }
-      @keyframes mera-runner-arm-a {
-        0%, 100% { transform: rotate(30deg) translateZ(0); }
-        50% { transform: rotate(-30deg) translateZ(0); }
-      }
-      @keyframes mera-runner-arm-b {
-        0%, 100% { transform: rotate(-30deg) translateZ(0); }
-        50% { transform: rotate(30deg) translateZ(0); }
-      }
-      @keyframes mera-runner-body {
-        0%, 100% { transform: translateY(0) translateZ(0); }
-        50% { transform: translateY(-4px) translateZ(0); }
-      }
-      @keyframes mera-runner-path {
-        0% { transform: translateX(-10px); opacity: 0; }
-        50% { opacity: 0.1; }
-        100% { transform: translateX(20px); opacity: 0; }
+      33% {
+        transform: translate(34px, -24px) scale(1.06);
       }
 
-      .runner-leg-a { transform-origin: top center; animation: mera-runner-leg-a 0.6s ease-in-out infinite; will-change: transform; }
-      .runner-leg-b { transform-origin: top center; animation: mera-runner-leg-b 0.6s ease-in-out infinite; will-change: transform; }
-      .runner-arm-a { transform-origin: top center; animation: mera-runner-arm-a 0.6s ease-in-out infinite; will-change: transform; }
-      .runner-arm-b { transform-origin: top center; animation: mera-runner-arm-b 0.6s ease-in-out infinite; will-change: transform; }
-      .runner-body-group { animation: mera-runner-body 0.3s ease-in-out infinite; will-change: transform; }
-      .runner-speed-line { animation: mera-runner-path 0.4s linear infinite; will-change: transform; }
+      66% {
+        transform: translate(-22px, 28px) scale(0.94);
+      }
+    }
 
-      ::selection {
-        background-color: #fce7f3;
-        color: #db2777;
+    .page {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 560px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 52px 20px 56px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 16px 6px 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--gradient);
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px var(--glow);
+      transition: background 0.5s ease;
+    }
+
+    .brand-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 0.86rem;
+      letter-spacing: -0.01em;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      transition: background 0.5s ease;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 7vw, 3rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      margin-bottom: 14px;
+    }
+
+    .hero-title .highlight {
+      background: var(--gradient);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 6s linear infinite;
+    }
+
+    @keyframes shimmer {
+      to {
+        background-position: 200% center;
+      }
+    }
+
+    .hero-sub {
+      font-size: 0.95rem;
+      color: var(--text-2);
+      line-height: 1.55;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .platforms {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .plat {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-2);
+      opacity: 0.85;
+      transition: opacity 0.3s, transform 0.3s;
+    }
+
+    .plat svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .plat .ig-grad {
+      color: #e1306c;
+    }
+
+    .plat .yt-red {
+      color: #ff2424;
+    }
+
+    body.theme-instagram .plat-yt,
+    body.theme-youtube .plat-ig {
+      opacity: 0.32;
+    }
+
+    body.theme-instagram .plat-ig,
+    body.theme-youtube .plat-yt {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+
+    .plat-divider {
+      width: 1px;
+      height: 16px;
+      background: var(--border-strong);
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-2);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .pill svg {
+      color: var(--green);
+    }
+
+    .input-area {
+      margin-bottom: 22px;
+    }
+
+    .input-card {
+      position: relative;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 7px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 16px 50px rgba(0, 0, 0, 0.4);
+      transition: border-color 0.4s var(--ease), box-shadow 0.4s var(--ease), transform 0.4s var(--ease);
+    }
+
+    .input-card::before {
+      content: '';
+      position: absolute;
+      inset: -1.5px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: var(--gradient);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.4s var(--ease);
+      pointer-events: none;
+    }
+
+    .input-card:focus-within::before {
+      opacity: 1;
+    }
+
+    .input-card:focus-within {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 60px var(--glow);
+    }
+
+    .input-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 17px;
+      display: flex;
+      color: var(--text-3);
+      transition: color 0.3s;
+      pointer-events: none;
+    }
+
+    .input-card:focus-within .input-icon {
+      color: var(--accent);
+    }
+
+    .url-input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.25);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 16px 48px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      font-weight: 500;
+      color: var(--text);
+      outline: none;
+      transition: background 0.3s;
+    }
+
+    .url-input::placeholder {
+      color: var(--text-3);
+      font-weight: 400;
+    }
+
+    .url-input:focus {
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 11px;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-3);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .clear-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .clear-btn.show {
+      display: flex;
+    }
+
+    .input-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 9px 3px;
+      gap: 10px;
+    }
+
+    .input-hint {
+      font-size: 0.73rem;
+      color: var(--text-3);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.3s;
+    }
+
+    .input-hint .detected-icon {
+      display: none;
+    }
+
+    .input-hint.detected {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .input-hint.detected .detected-icon {
+      display: flex;
+    }
+
+    .input-hint.detected .default-icon {
+      display: none;
+    }
+
+    .auto-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      white-space: nowrap;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .auto-label.show {
+      opacity: 1;
+    }
+
+    .status {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.45s var(--ease), opacity 0.3s, margin 0.3s;
+      margin-top: 0;
+    }
+
+    .status.active {
+      max-height: 110px;
+      opacity: 1;
+      margin-top: 13px;
+    }
+
+    .status-body {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 13px 17px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .status.is-loading .status-body {
+      background: var(--accent-soft);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .status.is-error .status-body {
+      background: rgba(248, 113, 113, 0.1);
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.25);
+    }
+
+    .status.is-success .status-body {
+      background: rgba(45, 212, 167, 0.1);
+      color: #6ee7c4;
+      border-color: rgba(45, 212, 167, 0.25);
+    }
+
+    .dot-loader {
+      display: flex;
+      gap: 4px;
+    }
+
+    .dot-loader span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: dotBounce 1.2s ease-in-out infinite;
+    }
+
+    .dot-loader span:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+
+    .dot-loader span:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    @keyframes dotBounce {
+
+      0%,
+      80%,
+      100% {
+        transform: scale(0.6);
+        opacity: 0.4;
       }
 
-      /* Fix for smooth scrolling on Windows */
-      html {
-        scroll-behavior: smooth;
+      40% {
+        transform: scale(1);
+        opacity: 1;
       }
-    </style>
-  <script type="importmap">
-{
-  "imports": {
-    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
-    "react-router-dom": "https://esm.sh/react-router-dom@^7.13.0",
-    "@google/genai": "https://esm.sh/@google/genai@^1.39.0",
-    "react/": "https://esm.sh/react@^19.2.4/",
-    "react": "https://esm.sh/react@^19.2.4",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
-    "pdf-lib": "https://esm.sh/pdf-lib@^1.17.1",
-    "pdfjs-dist": "https://esm.sh/pdfjs-dist@4.10.38"
-  }
-}
-</script>
-<link rel="stylesheet" href="/index.css">
+    }
+
+    .progress-track {
+      height: 4px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      margin-top: 7px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .status.is-loading .progress-track {
+      display: block;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 35%;
+      border-radius: 4px;
+      background: var(--gradient);
+      animation: progressSlide 1s ease-in-out infinite;
+    }
+
+    @keyframes progressSlide {
+      0% {
+        transform: translateX(-120%);
+      }
+
+      100% {
+        transform: translateX(380%);
+      }
+    }
+
+    .result {
+      display: none;
+      flex-direction: column;
+      gap: 15px;
+      margin-bottom: 38px;
+    }
+
+    .result.show {
+      display: flex;
+      animation: slideUp 0.55s var(--ease) both;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(26px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reel-card {
+      position: relative;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 16px 50px rgba(0, 0, 0, 0.4);
+      transition: transform 0.45s var(--ease), box-shadow 0.45s, border-color 0.45s;
+    }
+
+    .reel-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      box-shadow: 0 28px 70px var(--glow);
+    }
+
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #1c142e, #2a1430);
+      overflow: hidden;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s var(--ease);
+    }
+
+    .reel-card:hover .thumb-wrap img {
+      transform: scale(1.04);
+    }
+
+    .thumb-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 10, 20, 0.7) 0%, transparent 45%);
+      pointer-events: none;
+    }
+
+    .plat-badge {
+      position: absolute;
+      top: 11px;
+      left: 11px;
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px 5px 9px;
+      border-radius: 50px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--gradient);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .plat-badge.show {
+      display: inline-flex;
+    }
+
+    .plat-badge svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .play-circle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 56px;
+      height: 56px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      transition: transform 0.3s var(--ease);
+    }
+
+    .reel-card:hover .play-circle {
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .play-circle svg {
+      margin-left: 3px;
+      color: #fff;
+    }
+
+    .dur-tag {
+      position: absolute;
+      bottom: 11px;
+      right: 11px;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      display: none;
+    }
+
+    .reel-meta {
+      padding: 18px 20px;
+    }
+
+    .reel-user {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--text-3);
+      margin-bottom: 5px;
+    }
+
+    .reel-user svg {
+      color: var(--accent);
+    }
+
+    .reel-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .quality-section {
+      display: none;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .quality-section.show {
+      display: block;
+    }
+
+    .ffmpeg-warning {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      font-size: 0.78rem;
+      color: #fef3c7;
+      line-height: 1.48;
+      margin-bottom: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      text-align: left;
+    }
+
+    .ffmpeg-warning strong {
+      color: #fbbf24;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ffmpeg-code {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: monospace;
+      padding: 5px 10px;
+      border-radius: 6px;
+      color: #f4f2ff;
+      font-size: 0.74rem;
+      user-select: all;
+      word-break: break-all;
+      margin-top: 3px;
+      display: inline-block;
+    }
+
+    .quality-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .quality-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-3);
+    }
+
+    .quality-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .q-chip {
+      flex: 1 1 auto;
+      min-width: 78px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: rgba(0, 0, 0, 0.2);
+      color: var(--text-2);
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.25s, background 0.25s, transform 0.2s, color 0.25s;
+    }
+
+    .q-chip:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .q-chip.active {
+      border-color: transparent;
+      background: var(--gradient);
+      color: #fff;
+      box-shadow: 0 6px 18px var(--glow);
+    }
+
+    .q-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .q-label svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .q-size {
+      font-size: 0.68rem;
+      font-weight: 500;
+      opacity: 0.75;
+    }
+
+    .dl-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 17px;
+      border: none;
+      border-radius: var(--radius);
+      background: var(--gradient);
+      background-size: 220% 220%;
+      animation: gradMove 5s ease infinite;
+      color: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 10px 32px var(--glow);
+      transition: transform 0.25s var(--ease), box-shadow 0.3s;
+      overflow: hidden;
+    }
+
+    .dl-btn.is-busy {
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    .dl-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+      transition: left 0.55s;
+    }
+
+    .dl-btn:hover::after {
+      left: 120%;
+    }
+
+    .dl-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 42px var(--glow);
+    }
+
+    .dl-btn:active {
+      transform: scale(0.98);
+    }
+
+    .dl-spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes gradMove {
+
+      0%,
+      100% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    .how-section {
+      margin-bottom: 30px;
+    }
+
+    .how-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-3);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+    }
+
+    .how-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 20px 13px 17px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.3s var(--ease), box-shadow 0.3s, border-color 0.3s;
+    }
+
+    .how-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .how-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--gradient);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      margin-bottom: 11px;
+      box-shadow: 0 4px 14px var(--glow);
+    }
+
+    .how-title {
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .how-desc {
+      font-size: 0.71rem;
+      color: var(--text-3);
+      line-height: 1.45;
+    }
+
+    .footer {
+      margin-top: auto;
+      text-align: center;
+      padding-top: 18px;
+    }
+
+    .footer-rule {
+      width: 40px;
+      height: 2px;
+      background: var(--gradient);
+      border-radius: 2px;
+      margin: 0 auto 13px;
+      opacity: 0.7;
+    }
+
+    .footer p {
+      font-size: 0.71rem;
+      color: var(--text-3);
+      line-height: 1.7;
+    }
+
+    .footer strong {
+      color: var(--text-2);
+    }
+
+    @media (max-width: 540px) {
+      .page {
+        padding: 36px 14px 44px;
+      }
+
+      .how-grid {
+        grid-template-columns: 1fr;
+        gap: 9px;
+      }
+
+      .how-card {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        text-align: left;
+        padding: 13px 15px;
+      }
+
+      .how-num {
+        margin-bottom: 0;
+        flex-shrink: 0;
+      }
+
+      .how-inner {
+        flex: 1;
+      }
+
+      .how-title {
+        margin-bottom: 2px;
+      }
+
+      .dl-btn {
+        padding: 15px;
+        font-size: 0.92rem;
+      }
+
+      .url-input {
+        padding: 14px 44px;
+        font-size: 0.88rem;
+      }
+
+      .input-card {
+        padding: 6px;
+      }
+
+      .platforms {
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .hero-title {
+        font-size: 1.65rem;
+      }
+    }
+
+    .fade-up {
+      animation: fadeUp 0.6s var(--ease) both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
-  <body class="gradient-mesh custom-scrollbar">
-    <div id="root"></div>
-  <script type="module" src="/index.tsx"></script>
+
+<body>
+
+  <div class="bg-decor">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+  </div>
+
+  <div class="page">
+    <header class="header fade-up">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+        </div>
+        <span class="brand-name">SaveClip</span>
+      </div>
+      <h1 class="hero-title">Download Any Video<br /><span class="highlight">In One Click</span></h1>
+      <p class="hero-sub">Paste an Instagram Reel or YouTube link and grab it instantly — pick HD/4K quality or extract
+        MP3 audio.</p>
+
+      <div class="platforms">
+        <span class="plat plat-ig">
+          <svg class="ig-grad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+          </svg>
+          Instagram
+        </span>
+        <span class="plat-divider"></span>
+        <span class="plat plat-yt">
+          <svg class="yt-red" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M23 12s0-3.8-.48-5.62a2.94 2.94 0 0 0-2.07-2.08C18.62 3.8 12 3.8 12 3.8s-6.62 0-8.45.5A2.94 2.94 0 0 0 1.48 6.4C1 8.2 1 12 1 12s0 3.8.48 5.62a2.94 2.94 0 0 0 2.07 2.08c1.83.5 8.45.5 8.45.5s6.62 0 8.45-.5a2.94 2.94 0 0 0 2.07-2.08C23 15.8 23 12 23 12zM9.75 15.5v-7l6 3.5z" />
+          </svg>
+          YouTube
+        </span>
+      </div>
+
+      <div class="pills">
+        <span class="pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg> HD / 4K</span>
+        <span class="pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg> MP3 Audio</span>
+        <span class="pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg> No Watermark</span>
+        <span class="pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg> No Login</span>
+      </div>
+    </header>
+
+    <div class="input-area fade-up" style="animation-delay:.08s">
+      <div class="input-card" id="inputCard">
+        <div class="input-row">
+          <div class="input-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </div>
+          <input type="url" id="urlInput" class="url-input" placeholder="Paste Instagram or YouTube link..."
+            autocomplete="off" spellcheck="false" />
+          <button class="clear-btn" id="clearBtn" title="Clear">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <div class="input-footer">
+          <span class="input-hint" id="inputHint">
+            <span class="default-icon" style="display:flex">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round">
+                <path d="M9 18V5l12-2v13" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="18" cy="16" r="3" />
+              </svg>
+            </span>
+            <span class="detected-icon" id="detectedIcon"></span>
+            <span id="hintText">Instagram & YouTube supported</span>
+          </span>
+          <span class="auto-label" id="autoLabel">Auto-fetching...</span>
+        </div>
+      </div>
+
+      <div class="status" id="statusEl">
+        <div class="status-body" id="statusBody"></div>
+        <div class="progress-track">
+          <div class="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="result" id="resultEl">
+      <div class="reel-card">
+        <div class="thumb-wrap">
+          <img id="thumb" src="" alt="Video thumbnail" />
+          <div class="thumb-gradient"></div>
+          <div class="plat-badge" id="platBadge"></div>
+          <div class="play-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="6,3 20,12 6,21" />
+            </svg>
+          </div>
+          <div class="dur-tag" id="durTag"></div>
+        </div>
+        <div class="reel-meta">
+          <div class="reel-user">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span id="userText"></span>
+          </div>
+          <div class="reel-name" id="reelTitle"></div>
+        </div>
+      </div>
+
+      <div class="quality-section" id="qualitySection">
+        <div class="quality-head"><span class="quality-title">Choose quality</span></div>
+        <div id="ffmpegWarning" class="ffmpeg-warning" style="display: none;"></div>
+        <div class="quality-grid" id="qualityGrid"></div>
+      </div>
+
+      <a id="dlBtn" class="dl-btn" href="#" download>
+        <svg id="dlIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        <span id="dlLabel">Download (MP4)</span>
+      </a>
+    </div>
+
+    <div class="how-section fade-up" style="animation-delay:.15s">
+      <div class="how-label">How it works</div>
+      <div class="how-grid">
+        <div class="how-card">
+          <div class="how-num">1</div>
+          <div class="how-inner">
+            <div class="how-title">Copy Link</div>
+            <div class="how-desc">Copy the link of any Instagram Reel or YouTube video</div>
+          </div>
+        </div>
+        <div class="how-card">
+          <div class="how-num">2</div>
+          <div class="how-inner">
+            <div class="how-title">Paste Here</div>
+            <div class="how-desc">Paste the link above, auto-fetch starts instantly</div>
+          </div>
+        </div>
+        <div class="how-card">
+          <div class="how-num">3</div>
+          <div class="how-inner">
+            <div class="how-title">Pick & Save</div>
+            <div class="how-desc">Choose quality and download to your device</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer fade-up" style="animation-delay:.2s">
+      <div class="footer-rule"></div>
+      <p>For <strong>public content</strong> only &middot; Copyright responsibility lies with the user</p>
+      <p style="margin-top:3px">Powered by <strong>yt-dlp</strong> & Flask</p>
+    </footer>
+  </div>
+
+  <script>
+    const urlInput = document.getElementById('urlInput');
+    const clearBtn = document.getElementById('clearBtn');
+    const statusEl = document.getElementById('statusEl');
+    const statusBody = document.getElementById('statusBody');
+    const resultEl = document.getElementById('resultEl');
+    const autoLabel = document.getElementById('autoLabel');
+    const inputHint = document.getElementById('inputHint');
+    const hintText = document.getElementById('hintText');
+    const detectedIcon = document.getElementById('detectedIcon');
+    const qualitySection = document.getElementById('qualitySection');
+    const qualityGrid = document.getElementById('qualityGrid');
+    const dlBtn = document.getElementById('dlBtn');
+    const dlLabel = document.getElementById('dlLabel');
+    const dlIcon = document.getElementById('dlIcon');
+    const platBadge = document.getElementById('platBadge');
+    const ffmpegWarning = document.getElementById('ffmpegWarning');
+
+    let debounce = null;
+    let abortCtrl = null;
+    let lastUrl = '';
+    let currentFormat = null;   // the format the user has selected
+    let isDownloading = false;
+
+    const ICONS = {
+      instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>',
+      youtube: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.8-.48-5.62a2.94 2.94 0 0 0-2.07-2.08C18.62 3.8 12 3.8 12 3.8s-6.62 0-8.45.5A2.94 2.94 0 0 0 1.48 6.4C1 8.2 1 12 1 12s0 3.8.48 5.62a2.94 2.94 0 0 0 2.07 2.08c1.83.5 8.45.5 8.45.5s6.62 0 8.45-.5a2.94 2.94 0 0 0 2.07-2.08C23 15.8 23 12 23 12zM9.75 15.5v-7l6 3.5z"/></svg>'
+    };
+    const PLATFORM_NAME = { instagram: 'Instagram', youtube: 'YouTube' };
+
+    function detectPlatform(s) {
+      if (/instagram\.com\/(reel|reels|p|tv)\//i.test(s)) return 'instagram';
+      if (/(youtube\.com\/(watch\?v=|shorts\/|embed\/|live\/|v\/)|youtu\.be\/)/i.test(s)) return 'youtube';
+      return null;
+    }
+
+    function applyTheme(platform) {
+      document.body.classList.remove('theme-instagram', 'theme-youtube');
+      if (platform) document.body.classList.add('theme-' + platform);
+      if (platform) {
+        inputHint.classList.add('detected');
+        detectedIcon.innerHTML = ICONS[platform];
+        hintText.textContent = PLATFORM_NAME[platform] + ' link detected';
+      } else {
+        inputHint.classList.remove('detected');
+        hintText.textContent = 'Instagram & YouTube supported';
+      }
+    }
+
+    urlInput.addEventListener('input', onInput);
+    urlInput.addEventListener('paste', () => setTimeout(onInput, 40));
+
+    function onInput() {
+      const val = urlInput.value.trim();
+      clearBtn.classList.toggle('show', val.length > 0);
+      if (!val) {
+        cancelPending(); hideStatus(); resultEl.classList.remove('show'); applyTheme(null); lastUrl = '';
+        return;
+      }
+      const platform = detectPlatform(val);
+      applyTheme(platform);
+      if (platform && val !== lastUrl) {
+        autoLabel.classList.add('show');
+        cancelPending();
+        debounce = setTimeout(() => { autoLabel.classList.remove('show'); doFetch(val, platform); }, 500);
+      }
+    }
+
+    function cancelPending() {
+      if (debounce) { clearTimeout(debounce); debounce = null; }
+      if (abortCtrl) { abortCtrl.abort(); abortCtrl = null; }
+      autoLabel.classList.remove('show');
+    }
+
+    clearBtn.addEventListener('click', () => {
+      urlInput.value = ''; clearBtn.classList.remove('show'); cancelPending(); hideStatus();
+      resultEl.classList.remove('show'); applyTheme(null); lastUrl = ''; urlInput.focus();
+    });
+
+    urlInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { cancelPending(); const val = urlInput.value.trim(); if (val) doFetch(val, detectPlatform(val)); }
+    });
+
+    function showStatus(type, msg) {
+      statusEl.className = 'status active ' + type;
+      if (type === 'is-loading') {
+        statusBody.innerHTML = '<div class="dot-loader"><span></span><span></span><span></span></div><span>' + msg + '</span>';
+      } else {
+        statusBody.innerHTML = '<span>' + msg + '</span>';
+      }
+    }
+    function hideStatus() { statusEl.className = 'status'; }
+
+    function buildFormats(data) {
+      if (Array.isArray(data.formats) && data.formats.length) {
+        return data.formats.map(f => ({
+          label: f.label || f.quality || f.resolution || 'Video',
+          url: f.url || f.video_url,
+          ext: f.ext || 'mp4',
+          size: f.size || f.filesize_human || '',
+          type: f.type || (/(mp3|m4a|audio)/i.test(f.ext || f.label || '') ? 'audio' : 'video'),
+          filename: f.filename
+        })).filter(f => f.url);
+      }
+      if (data.video_url) {
+        return [{ label: data.quality || 'Video', url: data.video_url, ext: (data.filename && data.filename.split('.').pop()) || 'mp4', size: data.size || '', type: 'video', filename: data.filename }];
+      }
+      return [];
+    }
+
+    function audioIcon() {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+    }
+
+    function selectFormat(f) {
+      currentFormat = f;
+      dlBtn.href = f.url;   // fallback for cross-origin (Instagram) links
+      dlBtn.download = f.filename || ('saveclip.' + (f.ext || 'mp4'));
+      const tag = (f.ext || 'mp4').toUpperCase();
+      dlLabel.textContent = (f.type === 'audio' ? 'Download Audio (' : 'Download (') + tag + ')';
+    }
+
+    function renderFormats(formats) {
+      qualityGrid.innerHTML = '';
+      if (formats.length <= 1) {
+        qualitySection.classList.remove('show');
+        if (formats.length === 1) selectFormat(formats[0]);
+        return;
+      }
+      qualitySection.classList.add('show');
+      formats.forEach((f, i) => {
+        const chip = document.createElement('button');
+        chip.className = 'q-chip' + (i === 0 ? ' active' : '');
+        const icon = f.type === 'audio' ? audioIcon() : '';
+        chip.innerHTML = '<span class="q-label">' + icon + f.label + '</span>' + (f.size ? '<span class="q-size">' + f.size + '</span>' : '');
+        chip.addEventListener('click', () => {
+          qualityGrid.querySelectorAll('.q-chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          selectFormat(f);
+        });
+        qualityGrid.appendChild(chip);
+      });
+      selectFormat(formats[0]);
+    }
+
+    // ── Download handling ──────────────────────────────────────────────────
+    // The OLD code used a plain <a download> link. If the server returned a
+    // JSON error (e.g. YouTube download failed), the browser happily saved
+    // that error text AS the "video" file — that's why "something else" got
+    // downloaded. Now we fetch the file via JS, inspect the response, and only
+    // save a real binary. Any server error is shown to the user instead.
+
+    function setDownloadingState(on, label) {
+      isDownloading = on;
+      dlBtn.classList.toggle('is-busy', on);
+      if (on) {
+        dlIcon.style.display = 'none';
+        if (!document.getElementById('dlSpinner')) {
+          const sp = document.createElement('span');
+          sp.id = 'dlSpinner';
+          sp.className = 'dl-spinner';
+          dlBtn.insertBefore(sp, dlLabel);
+        }
+        dlLabel.textContent = label || 'Preparing your file...';
+      } else {
+        dlIcon.style.display = '';
+        const sp = document.getElementById('dlSpinner');
+        if (sp) sp.remove();
+      }
+    }
+
+    function filenameFromDisposition(res, fallback) {
+      const cd = res.headers.get('Content-Disposition') || '';
+      const m = /filename\*?=(?:UTF-8'')?["']?([^"';\n]+)["']?/i.exec(cd);
+      if (m && m[1]) {
+        try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; }
+      }
+      return fallback;
+    }
+
+    function saveBlob(blob, filename) {
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+    }
+
+    dlBtn.addEventListener('click', async (e) => {
+      const f = currentFormat;
+      if (!f || !f.url || f.url === '#') { e.preventDefault(); return; }
+
+      // Cross-origin direct links (e.g. Instagram CDN): let the browser handle
+      // it the normal way — we can't fetch those due to CORS.
+      const sameOrigin = f.url.startsWith('/') || f.url.startsWith(location.origin);
+      if (!sameOrigin) return;
+
+      // Same-origin server download (YouTube) -> handle via fetch for proper
+      // error handling so we never save an error response as a fake video.
+      e.preventDefault();
+      if (isDownloading) return;
+
+      const originalLabel = dlLabel.textContent;
+      setDownloadingState(true, 'Preparing your file on the server...');
+      showStatus('is-loading', 'Server is downloading & processing the video. This can take a little while...');
+
+      try {
+        const res = await fetch(f.url);
+        const ctype = (res.headers.get('Content-Type') || '').toLowerCase();
+
+        // Server returned an error (JSON), not a media file.
+        if (!res.ok || ctype.includes('application/json')) {
+          let msg = 'Download failed. Please try again.';
+          try { const j = await res.json(); if (j && j.error) msg = j.error; } catch (e) {}
+          showStatus('is-error', msg);
+          return;
+        }
+
+        const fallbackName = f.filename || ('saveclip.' + (f.ext || 'mp4'));
+        const filename = filenameFromDisposition(res, fallbackName);
+        const blob = await res.blob();
+
+        if (!blob || blob.size === 0) {
+          showStatus('is-error', 'The downloaded file was empty. Try a different quality.');
+          return;
+        }
+
+        saveBlob(blob, filename);
+        showStatus('is-success', '✓ Download started: ' + filename);
+        setTimeout(hideStatus, 4000);
+      } catch (err) {
+        showStatus('is-error', 'Could not download. Is the server still running?');
+      } finally {
+        setDownloadingState(false);
+        dlLabel.textContent = originalLabel;
+      }
+    });
+
+    function showPlatformBadge(platform) {
+      if (platform && ICONS[platform]) {
+        platBadge.innerHTML = ICONS[platform] + PLATFORM_NAME[platform];
+        platBadge.classList.add('show');
+      } else {
+        platBadge.classList.remove('show');
+      }
+    }
+
+    async function doFetch(url, platform) {
+      if (!url) return;
+      lastUrl = url;
+      platform = platform || detectPlatform(url);
+      if (abortCtrl) abortCtrl.abort();
+      abortCtrl = new AbortController();
+      resultEl.classList.remove('show');
+      ffmpegWarning.style.display = 'none';
+      currentFormat = null;
+      showStatus('is-loading', 'Fetching video info...');
+      try {
+        const res = await fetch('/api/info', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url }),
+          signal: abortCtrl.signal
+        });
+        const data = await res.json();
+        if (!res.ok || data.error) { showStatus('is-error', data.error || 'Something went wrong.'); return; }
+        hideStatus();
+        const thumb = document.getElementById('thumb');
+        thumb.src = data.thumbnail || '';
+        thumb.style.display = data.thumbnail ? 'block' : 'none';
+        document.getElementById('reelTitle').textContent = data.title || 'Untitled video';
+        document.getElementById('userText').textContent = data.uploader || data.channel || '';
+        const durTag = document.getElementById('durTag');
+        if (data.duration) { durTag.textContent = data.duration; durTag.style.display = 'block'; }
+        else { durTag.style.display = 'none'; }
+        showPlatformBadge(data.platform || platform);
+
+        // Show FFmpeg warning notice if missing on server (and it's YouTube)
+        if (data.ffmpeg_missing && data.platform === 'youtube') {
+          ffmpegWarning.innerHTML = `
+            <strong>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:#fbbf24;vertical-align:middle"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              FFmpeg is not installed on server
+            </strong>
+            <span>High-definition options (1080p+) and MP3 conversion are disabled. Falling back to progressive 720p/360p video and M4A audio.</span>
+            <div>
+              <span style="opacity: 0.8; font-size: 0.73rem;">To enable high-res downloads, install FFmpeg on your local server:</span>
+              <div class="ffmpeg-code">winget install ffmpeg</div>
+            </div>
+          `;
+          ffmpegWarning.style.display = 'flex';
+        } else {
+          ffmpegWarning.style.display = 'none';
+        }
+
+        const formats = buildFormats(data);
+        if (!formats.length) { showStatus('is-error', 'No downloadable formats found.'); return; }
+        renderFormats(formats);
+        resultEl.classList.add('show');
+        setTimeout(() => resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
+      } catch (err) {
+        if (err.name === 'AbortError') return;
+        showStatus('is-error', 'Could not connect to the server. Check if the app is running.');
+      } finally {
+        abortCtrl = null;
+      }
+    }
+
+    window.addEventListener('load', () => setTimeout(() => urlInput.focus(), 300));
+  </script>
 </body>
+
 </html>
