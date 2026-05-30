@@ -1,0 +1,6 @@
+flask>=3.0.0
+# IMPORTANT: keep yt-dlp up to date. YouTube changes its player frequently,
+# and an outdated yt-dlp is the #1 reason downloads fail/break.
+# Upgrade anytime with:  pip install -U yt-dlp
+yt-dlp>=2024.12.13
+requests>=2.31.0
